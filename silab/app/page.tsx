@@ -1,6 +1,6 @@
-import { login } from "./actions";
-export default async function Page({ searchParams }: { searchParams: Promise<{ gagal?: string }> }) {
-  const { gagal } = await searchParams;
+import { login, loginCepat } from "./actions";
+export default async function Page({ searchParams }: { searchParams: Promise<{ gagal?: string; kosong?: string }> }) {
+  const { gagal, kosong } = await searchParams;
   return (<>
     <h1>Laboratorium Teknik Metalurgi</h1>
     {gagal && <p role="alert">NIM/username atau kata sandi salah.</p>}
@@ -9,5 +9,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ g
       <input name="password" type="password" placeholder="Kata sandi" required />
       <button>Masuk</button>
     </form>
+    {kosong && <p role="alert">Belum ada akun untuk peran itu. Tambahkan dulu lewat admin.</p>}
+    {process.env.DEMO_LOGIN === "1" && <form action={loginCepat}>
+      <p>Masuk cepat (mode demo)</p>
+      <button name="role" value="admin">Admin</button>
+      <button name="role" value="asisten">Asisten</button>
+      <button name="role" value="mahasiswa">Mahasiswa</button>
+    </form>}
   </>);
 }

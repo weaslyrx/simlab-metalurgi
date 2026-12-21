@@ -128,3 +128,13 @@ export async function shifting(f: FormData) {
     and not exists(select 1 from jadwal o where o.tanggal=j.tanggal and o.id<>j.id and o.status='shifting')`, [f.get("id")]);
   done();
 }
+
+// Mode demo: hanya aktif bila DEMO_LOGIN=1
+export async function loginCepat(f: FormData) {
+  const role = s(f, "role");
+  if (process.env.DEMO_LOGIN !== "1") redirect("/");
+  const [u] = await q("select id,role from users where role=$1 order by id limit 1", [role]);
+  if (!u) redirect("/?kosong=1");
+  await setSession(u.id);
+  redirect("/" + u.role);
+}
